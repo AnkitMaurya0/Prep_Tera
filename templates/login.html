@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preptera | Login</title>
+  <link rel="stylesheet" href="/static/css/auth.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-box">
+      <img src="assets/logo.png" alt="Preptera Logo" class="logo">
+      <h2>Welcome Back to Preptera</h2>
+      <form action="/login" method="POST">
+        <input type="email" name="email" placeholder="Email address" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit" class="btn">Login</button>
+      </form>
+
+      <div class="divider">OR</div>
+
+      <!-- Google Sign-In Button -->
+      <div id="g_id_onload"
+           data-client_id="YOUR_GOOGLE_CLIENT_ID"
+           data-context="signin"
+           data-ux_mode="popup"
+           data-login_uri="http://localhost:5000/auth/google/callback"
+           data-auto_select="true"
+           data-itp_support="true">
+      </div>
+      <div class="g_id_signin" data-type="standard"></div>
+
+      <p>Don’t have an account? <a href="signup.html">Sign up</a></p>
+    </div>
+  </div>
+</body>
+</html>

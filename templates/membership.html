@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership - Preptera</title>
+  <link rel="stylesheet" href="/static/css/membership.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+ 
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <i class="fas fa-brain"></i>
+        <span class="logo-text">Preptera</span>
+      </div>
+      <div class="nav-profile">
+        <span class="profile-name">Hello, Ankit</span>
+        <i class="fas fa-user-circle"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-container">
+     
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul class="menu">
+        <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="quiz.html"><i class="fas fa-question-circle"></i> Quizzes</a></li>
+        <li><a href="short_question.html"><i class="fas fa-align-left"></i> Short Answers</a></li>
+        <li><a href="long_question.html"><i class="fas fa-file-alt"></i> Long Answers</a></li>
+        <li><a href="notes.html"><i class="fas fa-book"></i> Notes</a></li>
+        <li><a href="progress.html"><i class="fas fa-chart-line"></i> Progress</a></li>
+        <li><a href="membership.html" class="active"><i class="fas fa-crown"></i> Membership</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h1 class="page-title"><i class="fas fa-crown"></i> Membership Plans</h1>
+      <p class="subtitle">Choose the perfect plan to supercharge your learning journey</p>
+
+      <!-- Current Plan Status -->
+      <section class="current-plan">
+        <div class="plan-status">
+          <div class="status-info">
+            <h3>Current Plan: <span class="plan-name">Basic</span></h3>
+            <p class="plan-details">Active since January 15, 2025 • Next billing: February 15, 2025</p>
+          </div>
+          <div class="status-badge">
+            <i class="fas fa-check-circle"></i>
+            <span>Active</span>
+          </div>
+        </div>
+        <div class="usage-stats">
+          <div class="usage-item">
+            <span class="usage-label">Questions Generated</span>
+            <div class="usage-bar">
+              <div class="usage-fill" style="width: 70%"></div>
+            </div>
+            <span class="usage-text">35/50</span>
+          </div>
+          <div class="usage-item">
+            <span class="usage-label">PDF Exports</span>
+            <div class="usage-bar">
+              <div class="usage-fill" style="width: 40%"></div>
+            </div>
+            <span class="usage-text">8/20</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Plans -->
+      <section class="pricing-plans">
+        <h2><i class="fas fa-star"></i> Available Plans</h2>
+        
+        <div class="plans-grid">
+          <!-- Basic Plan -->
+          <div class="plan-card current">
+            <div class="plan-ribbon">Current Plan</div>
+            <div class="plan-header">
+              <h3>Basic</h3>
+              <div class="plan-price">
+                <span class="currency">₹</span>
+                <span class="amount">29</span>
+                <span class="period">/month</span>
+              </div>
+              <p class="plan-description">Perfect for casual learners</p>
+            </div>
+            
+            <div class="plan-features">
+              <div class="feature-category">
+                <h4>Question Generation</h4>
+                <ul>
+                  <li><i class="fas fa-check"></i> 50 questions per month</li>
+                  <li><i class="fas fa-check"></i> Basic MCQ generation</li>
+                  <li><i class="fas fa-check"></i> Short answer format</li>
+                </ul>
+              </div>
+              
+              <div class="feature-category">
+                <h4>Export Options</h4>
+                <ul>
+                  <li><i class="fas fa-check"></i> 20 PDF exports</li>
+                  <li><i class="fas fa-times"></i> Word document export</li>
+                </ul>
+              </div>
+              
+              <div class="feature-category">
+                <h4>Support & Analytics</h4>
+                <ul>
+                  <li><i class="fas fa-check"></i> Basic progress tracking</li>
+                  <li><i class="fas fa-times"></i> Advanced analytics</li>
+                  <li><i class="fas fa-times"></i> Priority support</li>
+                </ul>
+              </div>
+            </div>
+            
+            <button class="plan-btn current-btn" disabled>
+              <i class="fas fa-crown"></i>
+              Current Plan
+            </button>
+          </div>
+
+          <!-- Advanced Plan -->
+          <div class="plan-card featured">
+            <div class="popular-badge">Most Popular</div>
+            <div class="plan-header">
+              <h3>Advanced</h3>
+              <div class="plan-price">
+                <span class="currency">₹</span>
+                <span class="amount">49</span>
+                <span class="period">/month</span>
+              </div>
+              <p class="plan-description">Best for serious students</p>
+            </div>
+            
+            <div class="plan-features">
+              <div class="feature-category">
+                <h4>Question Generation</h4>
+                <ul>
+                  <li><i class="fas fa-check"></i> 200 questions per month</li>
+                  <li><i class="fas fa-check"></i> Advanced MCQ generation</li>
+                  <li><i class="fas fa-check"></i> Short & long answers</li>
+                  <li><i class="fas fa-check"></i> Custom difficulty levels</li>
+                </ul>
+              </div>
+              
+              <div class="feature-category">
+                <h4>Export Options</h4>
+                <ul>
+                  <li><i class="fas fa-check"></i> Unlimited PDF exports</li>
+                  <li><i class="fas fa-check"></i> Word document export</li>
+                  <li><i class="fas fa-check"></i> Custom formatting</li>
+                </ul>
+              </div>
+              
+              <div class="feature-category">
+                <h4>Support & Analytics</h4>
+                <ul>
+                  <li><i class="fas fa-check"></i> Detailed progress tracking</li>
+                  <li><i class="fas fa-check"></i> Performance analytics</li>
+                  <li><i class="fas fa-check"></i> Email support</li>
+                </ul>
+              </div>
+            </div>
+            
+            <button class="plan-btn upgrade-btn">
+              <i class="fas fa-arrow-up"></i>
+              Upgrade to Advanced
+            </button>
+          </div>
+
+          <!-- Premium Plan -->
+          <div class="plan-card">
+            <div class="plan-header">
+              <h3>Premium</h3>
+              <div class="plan-price">
+                <span class="currency">₹</span>
+                <span class="amount">99</span>
+                <span class="period">/month</span>
+              </div>
+              <p class="plan-description">Ultimate learning experience</p>
+            </div>
+            
+            <div class="plan-features">
+              <div class="feature-category">
+                <h4>Question Generation</h4>
+                <ul>
+                  <li><i class="fas fa-check"></i> Unlimited questions</li>
+                  <li><i class="fas fa-check"></i> AI-powered explanations</li>
+                  <li><i class="fas fa-check"></i> All answer formats</li>
+                  <li><i class="fas fa-check"></i> Subject-specific tuning</li>
+                </ul>
+              </div>
+              
+              <div class="feature-category">
+                <h4>Export Options</h4>
+                <ul>
+                  <li><i class="fas fa-check"></i> Unlimited exports</li>
+                  <li><i class="fas fa-check"></i> All formats (PDF, Word, etc.)</li>
+                  <li><i class="fas fa-check"></i> Advanced formatting</li>
+                  <li><i class="fas fa-check"></i> Bulk export options</li>
+                </ul>
+              </div>
+              
+              <div class="feature-category">
+                <h4>Support & Analytics</h4>
+                <ul>
+                  <li><i class="fas fa-check"></i> Advanced analytics dashboard</li>
+                  <li><i class="fas fa-check"></i> Custom study plans</li>
+                  <li><i class="fas fa-check"></i> Priority support</li>
+                  <li><i class="fas fa-check"></i> Early feature access</li>
+                </ul>
+              </div>
+            </div>
+            
+            <button class="plan-btn upgrade-btn">
+              <i class="fas fa-rocket"></i>
+              Upgrade to Premium
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Billing History -->
+      <section class="billing-history">
+        <h2><i class="fas fa-receipt"></i> Billing History</h2>
+        <div class="billing-table">
+          <div class="table-header">
+            <div class="header-cell">Date</div>
+            <div class="header-cell">Plan</div>
+            <div class="header-cell">Amount</div>
+            <div class="header-cell">Status</div>
+            <div class="header-cell">Action</div>
+          </div>
+          
+          <div class="table-row">
+            <div class="table-cell">Jan 15, 2025</div>
+            <div class="table-cell">Basic Plan</div>
+            <div class="table-cell">₹29.00</div>
+            <div class="table-cell">
+              <span class="status-badge success">Paid</span>
+            </div>
+            <div class="table-cell">
+              <button class="btn-download">
+                <i class="fas fa-download"></i>
+                Invoice
+              </button>
+            </div>
+          </div>
+          
+          <div class="table-row">
+            <div class="table-cell">Dec 15, 2024</div>
+            <div class="table-cell">Basic Plan</div>
+            <div class="table-cell">₹29.00</div>
+            <div class="table-cell">
+              <span class="status-badge success">Paid</span>
+            </div>
+            <div class="table-cell">
+              <button class="btn-download">
+                <i class="fas fa-download"></i>
+                Invoice
+              </button>
+            </div>
+          </div>
+          
+          <div class="table-row">
+            <div class="table-cell">Nov 15, 2024</div>
+            <div class="table-cell">Basic Plan</div>
+            <div class="table-cell">₹29.00</div>
+            <div class="table-cell">
+              <span class="status-badge success">Paid</span>
+            </div>
+            <div class="table-cell">
+              <button class="btn-download">
+                <i class="fas fa-download"></i>
+                Invoice
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment Method -->
+      <section class="payment-method">
+        <h2><i class="fas fa-credit-card"></i> Payment Method</h2>
+        <div class="payment-card">
+          <div class="card-info">
+            <div class="card-icon">
+              <i class="fab fa-cc-visa"></i>
+            </div>
+            <div class="card-details">
+              <h4>Visa ending in 4242</h4>
+              <p>Expires 12/2027</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-edit">
+              <i class="fas fa-edit"></i>
+              Edit
+            </button>
+            <button class="btn-delete-card">
+              <i class="fas fa-trash"></i>
+              Remove
+            </button>
+          </div>
+        </div>
+        
+        <button class="btn-add-card">
+          <i class="fas fa-plus"></i>
+          Add New Payment Method
+        </button>
+      </section>
+
+    </main>
+
+  </div>
+</body>
+</html>

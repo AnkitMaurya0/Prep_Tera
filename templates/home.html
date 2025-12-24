@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preptera - AI Exam Companion for Students</title>
+  <link rel="stylesheet" href="/static/css/home.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <div class="logo-icon">
+          <i class="fas fa-brain"></i>
+        </div>
+        <span class="logo-text">Preptera</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+        <li><a href="#pricing" class="nav-link">Pricing</a></li>
+        <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+        <li><a href="/login" class="btn btn-outline">Login</a></li>
+        <li><a href="/signup" class="btn btn-primary">Get Started</a></li>
+      </ul>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-rocket"></i>
+          <span>AI-Powered Exam Prep</span>
+        </div>
+        <h1 class="hero-title">
+          Learn Smarter with
+          <span class="gradient-text">Preptera AI</span>
+        </h1>
+        <p class="hero-description">
+          Generate exam-style answers, create MCQs, download notes, and track your progress. 
+          Preptera makes exam preparation effortless and personalized.
+        </p>
+        <div class="hero-cta">
+          <a href="/auth/google" class="btn btn-primary btn-large">
+            <i class="fab fa-google"></i>
+            Start Free with Google
+          </a>
+          <a href="#features" class="btn btn-ghost btn-large">
+            <i class="fas fa-play-circle"></i>
+            See Features
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">10K+</span>
+            <span class="stat-label">Active Students</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">500K+</span>
+            <span class="stat-label">Questions Generated</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">98%</span>
+            <span class="stat-label">Success Rate</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-cards">
+          <div class="card card-1">
+            <i class="fas fa-question-circle"></i>
+            <span>MCQ Generator</span>
+          </div>
+          <div class="card card-2">
+            <i class="fas fa-file-alt"></i>
+            <span>Exam Answers</span>
+          </div>
+          <div class="card card-3">
+            <i class="fas fa-file-pdf"></i>
+            <span>Download Notes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>Everything You Need to Excel</h2>
+        <p>Tools designed to boost your exam performance</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-robot"></i>
+          </div>
+          <h3>AI-Powered Answers</h3>
+          <p>Get simple and detailed exam-style answers instantly, tailored to your syllabus.</p>
+          <ul class="feature-list">
+            <li>Short & long format answers</li>
+            <li>Subject-specific responses</li>
+            <li>Contextual explanations</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-tasks"></i>
+          </div>
+          <h3>Smart MCQ Generator</h3>
+          <p>Practice with AI-generated multiple-choice questions for better preparation.</p>
+          <ul class="feature-list">
+            <li>Instant question creation</li>
+            <li>Difficulty level adjustment</li>
+            <li>Answer explanations included</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-download"></i>
+          </div>
+          <h3>Export & Study Offline</h3>
+          <p>Download answers and MCQs in PDF or Word for offline study.</p>
+          <ul class="feature-list">
+            <li>PDF & Word export</li>
+            <li>Formatted study guides</li>
+            <li>Offline access anytime</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Progress Dashboard</h3>
+          <p>Track your learning journey and identify areas for improvement.</p>
+          <ul class="feature-list">
+            <li>Performance analytics</li>
+            <li>Study time tracking</li>
+            <li>Weakness identification</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <h2>How Preptera Works</h2>
+        <p>Get started in minutes and transform your study experience</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Sign Up & Select Subjects</h3>
+            <p>Create your account and choose subjects. Our AI adapts to your curriculum.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Ask Questions or Generate MCQs</h3>
+            <p>Enter questions or generate practice MCQs instantly with AI-generated answers.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Download Notes & Track Progress</h3>
+            <p>Export your answers and MCQs, review them offline, and monitor your improvement.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="pricing">
+    <div class="container">
+      <div class="section-header">
+        <h2>Subscription Plans</h2>
+        <p>Flexible pricing for all types of learners</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="plan-header">
+            <h3>Basic</h3>
+            <div class="price">
+              <span class="currency">₹</span>
+              <span class="amount">29</span>
+              <span class="period">/month</span>
+            </div>
+            <p class="plan-description">Get started with AI-powered answers</p>
+          </div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i>Short Answer Generation</li>
+            <li><i class="fas fa-check"></i>Basic MCQ Practice</li>
+            <li><i class="fas fa-check"></i>PDF Export</li>
+          </ul>
+          <a href="/subscribe/basic" class="btn btn-outline btn-full">Choose Basic</a>
+        </div>
+        
+        <div class="pricing-card featured">
+          <div class="popular-badge">Most Popular</div>
+          <div class="plan-header">
+            <h3>Advanced</h3>
+            <div class="price">
+              <span class="currency">₹</span>
+              <span class="amount">49</span>
+              <span class="period">/month</span>
+            </div>
+            <p class="plan-description">Best for serious learners</p>
+          </div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i>Short & Long Answers</li>
+            <li><i class="fas fa-check"></i>Advanced MCQ Generator</li>
+            <li><i class="fas fa-check"></i>PDF & Word Export</li>
+            <li><i class="fas fa-check"></i>Progress Dashboard</li>
+          </ul>
+          <a href="/subscribe/advanced" class="btn btn-primary btn-full">Choose Advanced</a>
+        </div>
+        
+        <div class="pricing-card">
+          <div class="plan-header">
+            <h3>Full Access</h3>
+            <div class="price">
+              <span class="currency">₹</span>
+              <span class="amount">99</span>
+              <span class="period">/month</span>
+            </div>
+            <p class="plan-description">All features included</p>
+          </div>
+          <ul class="plan-features">
+            <li><i class="fas fa-check"></i>Everything in Advanced</li>
+            <li><i class="fas fa-check"></i>Custom Study Plans</li>
+            <li><i class="fas fa-check"></i>Priority Support</li>
+            <li><i class="fas fa-check"></i>Early Access to New Features</li>
+          </ul>
+          <a href="/subscribe/full" class="btn btn-outline btn-full">Go Full Access</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <h2>What Students Say</h2>
+        <p>Hear from students using Preptera worldwide</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p>"Preptera made exam preparation so much easier. AI answers are accurate and MCQs helped me practice smartly."</p>
+          <div class="testimonial-author">
+            <span class="author-name">Priya Sharma</span>
+            <span class="author-title">Engineering Student</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p>"The progress dashboard is amazing. I can track my weak areas and improve efficiently. Highly recommended!"</p>
+          <div class="testimonial-author">
+            <span class="author-name">Arjun Patel</span>
+            <span class="author-title">Medical Student</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p>"AI-powered learning is a game changer! I scored higher with less stress thanks to Preptera."</p>
+          <div class="testimonial-author">
+            <span class="author-name">Sneha Reddy</span>
+            <span class="author-title">Commerce Student</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <i class="fas fa-brain"></i>
+            <span class="logo-text">Preptera</span>
+          </div>
+          <p>Empowering students with AI-driven learning solutions. Study smarter, achieve better.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="/demo">Demo</a></li>
+            <li><a href="/api">API</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="/help">Help Center</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/tutorials">Tutorials</a></li>
+            <li><a href="/community">Community</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/about">About</a></li>
+            <li><a href="/careers">Careers</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Preptera. All rights reserved.</p>
+        <p>Made with ❤️ for students worldwide</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Quiz - Preptera</title>
+  <link rel="stylesheet" href="/static/css/quiz.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <i class="fas fa-brain"></i>
+        <span class="logo-text">Preptera</span>
+      </div>
+      <div class="nav-profile">
+        <span class="profile-name">Hello, {{ current_user.name if current_user else 'User' }}</span>
+        <i class="fas fa-user-circle"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Layout -->
+  <div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul class="menu">
+        <li><a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="{{ url_for('quiz') }}" class="active"><i class="fas fa-question-circle"></i> Quizzes</a></li>
+        <li><a href="{{ url_for('short_question') }}"><i class="fas fa-align-left"></i> Short Answers</a></li>
+        <li><a href="{{ url_for('long_question') }}"><i class="fas fa-file-alt"></i> Long Answers</a></li>
+        <li><a href="{{ url_for('notes') }}"><i class="fas fa-book"></i> Notes</a></li>
+        <li><a href="{{ url_for('progress') }}"><i class="fas fa-chart-line"></i> Progress</a></li>
+        <li><a href="{{ url_for('membership') }}"><i class="fas fa-crown"></i> Membership</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h1 class="page-title"><i class="fas fa-question-circle"></i> Generate Quiz</h1>
+      <p class="subtitle">Create multiple-choice questions from your syllabus in seconds.</p>
+
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-messages">
+            {% for category, message in messages %}
+              <div class="flash-message {{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <!-- Quiz Form -->
+      <form class="quiz-form" method="POST" action="{{ url_for('quiz') }}">
+        <label for="subject">Enter Subject / Syllabus</label>
+        <textarea id="subject" name="subject" placeholder="Enter your syllabus or topics..." required></textarea>
+
+        <label for="count">Select Number of Questions</label>
+        <select id="count" name="count">
+          <option value="10">10 MCQs</option>
+          <option value="20">20 MCQs</option>
+          <option value="30">30 MCQs</option>
+          <option value="50">50 MCQs</option>
+        </select>
+
+        <button type="submit" class="btn-generate"><i class="fas fa-magic"></i> Generate Quiz</button>
+      </form>
+
+      <!-- Quiz Output Section -->
+      <section class="quiz-output">
+        <h2><i class="fas fa-list"></i> Generated Quiz</h2>
+        <div class="quiz-container">
+          {% if quiz_content %}
+            <div class="quiz-content">
+              <h3>Subject: {{ subject }}</h3>
+              <div class="quiz-questions">
+                {{ quiz_content|replace('\n', '<br>')|safe }}
+              </div>
+            </div>
+          {% else %}
+            <p class="placeholder">Your quiz will appear here after generation...</p>
+          {% endif %}
+        </div>
+
+        <!-- Export Buttons (only show if quiz exists) -->
+        {% if quiz_content %}
+        <div class="export-buttons">
+          <a href="{{ url_for('export_quiz_pdf') }}" class="btn-export pdf">
+            <i class="fas fa-file-pdf"></i> Export as PDF
+          </a>
+          <button class="btn-export word" onclick="exportQuizToWord()">
+            <i class="fas fa-file-word"></i> Export as Word
+          </button>
+        </div>
+        {% endif %}
+      </section>
+    </main>
+
+  </div>
+
+  <style>
+    .flash-messages {
+      margin-bottom: 20px;
+    }
+    .flash-message {
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+    }
+    .flash-message.success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .flash-message.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .quiz-content {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid #2196F3;
+    }
+    .quiz-content h3 {
+      color: #2196F3;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+    }
+    .quiz-questions {
+      color: #333;
+      line-height: 1.6;
+      font-family: 'Courier New', monospace;
+      white-space: pre-wrap;
+    }
+    .btn-export {
+      text-decoration: none;
+      display: inline-block;
+      margin: 5px;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+  </style>
+
+  <script>
+    function exportQuizToWord() {
+      const quizContent = document.querySelector('.quiz-questions');
+      const subject = document.querySelector('.quiz-content h3').textContent;
+      
+      if (!quizContent) {
+        alert('No quiz to export');
+        return;
+      }
+
+      let content = '<html><head><title>Quiz - Preptera</title></head><body>';
+      content += `<h1>Quiz - Preptera</h1>`;
+      content += `<h2>${subject}</h2><br>`;
+      content += `<div style="font-family: Arial, sans-serif; line-height: 1.6;">${quizContent.innerHTML}</div>`;
+      content += '</body></html>';
+      
+      const blob = new Blob([content], {type: 'application/msword'});
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `quiz_${new Date().toISOString().slice(0,10)}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    }
+
+    // Add loading state to generate button
+    document.querySelector('.quiz-form').addEventListener('submit', function() {
+      const button = this.querySelector('.btn-generate');
+      button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating Quiz...';
+      button.disabled = true;
+    });
+
+    // Auto-resize textarea
+    document.getElementById('subject').addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = this.scrollHeight + 'px';
+    });
+  </script>
+
+</body>
+</html>

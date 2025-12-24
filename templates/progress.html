@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress - Preptera</title>
+  <link rel="stylesheet" href="/static/css/progress.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+ 
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <i class="fas fa-brain"></i>
+        <span class="logo-text">Preptera</span>
+      </div>
+      <div class="nav-profile">
+        <span class="profile-name">Hello, Ankit</span>
+        <i class="fas fa-user-circle"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-container">
+     
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul class="menu">
+        <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="quiz.html"><i class="fas fa-question-circle"></i> Quizzes</a></li>
+        <li><a href="short_question.html"><i class="fas fa-align-left"></i> Short Answers</a></li>
+        <li><a href="long_question.html"><i class="fas fa-file-alt"></i> Long Answers</a></li>
+        <li><a href="notes.html"><i class="fas fa-book"></i> Notes</a></li>
+        <li><a href="progress.html" class="active"><i class="fas fa-chart-line"></i> Progress</a></li>
+        <li><a href="membership.html"><i class="fas fa-crown"></i> Membership</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h1 class="page-title"><i class="fas fa-chart-line"></i> Learning Progress</h1>
+      <p class="subtitle">Track your study performance and achievements</p>
+
+      <!-- Overview Stats -->
+      <section class="stats-overview">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-trophy"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Total Score</h3>
+            <span class="stat-number">1,247</span>
+            <span class="stat-change positive">+12%</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-question-circle"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Questions Solved</h3>
+            <span class="stat-number">342</span>
+            <span class="stat-change positive">+8</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Study Hours</h3>
+            <span class="stat-number">24.5</span>
+            <span class="stat-change positive">+2.1h</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-percentage"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Accuracy Rate</h3>
+            <span class="stat-number">87%</span>
+            <span class="stat-change negative">-2%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress Charts -->
+      <section class="progress-charts">
+        <div class="chart-container">
+          <h2><i class="fas fa-line-chart"></i> Performance Over Time</h2>
+          <div class="chart-placeholder">
+            <i class="fas fa-chart-area"></i>
+            <p>Performance chart will be displayed here</p>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <h2><i class="fas fa-pie-chart"></i> Subject Distribution</h2>
+          <div class="chart-placeholder">
+            <i class="fas fa-chart-pie"></i>
+            <p>Subject distribution chart will be displayed here</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Activities -->
+      <section class="recent-activities">
+        <h2><i class="fas fa-history"></i> Recent Activities</h2>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="activity-icon quiz">
+              <i class="fas fa-question-circle"></i>
+            </div>
+            <div class="activity-details">
+              <h4>Mathematics Quiz</h4>
+              <p>Completed with 92% accuracy</p>
+              <span class="activity-time">2 hours ago</span>
+            </div>
+            <div class="activity-score">
+              <span class="score-badge high">92%</span>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon note">
+              <i class="fas fa-book"></i>
+            </div>
+            <div class="activity-details">
+              <h4>Physics Notes</h4>
+              <p>Added notes on Thermodynamics</p>
+              <span class="activity-time">5 hours ago</span>
+            </div>
+            <div class="activity-score">
+              <i class="fas fa-check-circle"></i>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon short">
+              <i class="fas fa-align-left"></i>
+            </div>
+            <div class="activity-details">
+              <h4>Chemistry Short Questions</h4>
+              <p>Practiced 15 questions</p>
+              <span class="activity-time">1 day ago</span>
+            </div>
+            <div class="activity-score">
+              <span class="score-badge medium">78%</span>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon long">
+              <i class="fas fa-file-alt"></i>
+            </div>
+            <div class="activity-details">
+              <h4>Biology Long Answer</h4>
+              <p>Completed essay on Cell Structure</p>
+              <span class="activity-time">2 days ago</span>
+            </div>
+            <div class="activity-score">
+              <span class="score-badge high">95%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievements -->
+      <section class="achievements">
+        <h2><i class="fas fa-medal"></i> Achievements</h2>
+        <div class="achievement-grid">
+          <div class="achievement-card earned">
+            <div class="achievement-icon">
+              <i class="fas fa-fire"></i>
+            </div>
+            <h4>7-Day Streak</h4>
+            <p>Study for 7 consecutive days</p>
+            <span class="earned-date">Earned 2 days ago</span>
+          </div>
+
+          <div class="achievement-card earned">
+            <div class="achievement-icon">
+              <i class="fas fa-bullseye"></i>
+            </div>
+            <h4>Perfect Score</h4>
+            <p>Get 100% in any quiz</p>
+            <span class="earned-date">Earned 1 week ago</span>
+          </div>
+
+          <div class="achievement-card">
+            <div class="achievement-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h4>Scholar</h4>
+            <p>Complete 1000 questions</p>
+            <span class="progress-bar">
+              <div class="progress-fill" style="width: 34%"></div>
+            </span>
+            <span class="progress-text">342/1000</span>
+          </div>
+
+          <div class="achievement-card">
+            <div class="achievement-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h4>Time Master</h4>
+            <p>Study for 100 hours</p>
+            <span class="progress-bar">
+              <div class="progress-fill" style="width: 25%"></div>
+            </span>
+            <span class="progress-text">24.5/100 hours</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+</body>
+</html>

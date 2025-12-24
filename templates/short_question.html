@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Short Answers - Preptera</title>
+  <link rel="stylesheet" href="/static/css/short_question.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <i class="fas fa-brain"></i>
+        <span class="logo-text">Preptera</span>
+      </div>
+      <div class="nav-profile">
+        <span class="profile-name">Hello, {{ current_user.name if current_user else 'User' }}</span>
+        <i class="fas fa-user-circle"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul class="menu">
+        <li><a href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="{{ url_for('quiz') }}"><i class="fas fa-question-circle"></i> Quizzes</a></li>
+        <li><a href="{{ url_for('short_question') }}" class="active"><i class="fas fa-align-left"></i> Short Answers</a></li>
+        <li><a href="{{ url_for('long_question') }}"><i class="fas fa-file-alt"></i> Long Answers</a></li>
+        <li><a href="{{ url_for('notes') }}"><i class="fas fa-book"></i> Notes</a></li>
+        <li><a href="{{ url_for('progress') }}"><i class="fas fa-chart-line"></i> Progress</a></li>
+        <li><a href="{{ url_for('membership') }}"><i class="fas fa-crown"></i> Membership</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h1 class="page-title"><i class="fas fa-align-left"></i> Short Answer Questions</h1>
+      <p class="subtitle">Enter up to 10 questions at once and get brief exam-style answers</p>
+
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-messages">
+            {% for category, message in messages %}
+              <div class="flash-message {{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <!-- Short Question Form -->
+      <form class="short-form" method="POST" action="{{ url_for('short_question') }}">
+        <div class="question-inputs">
+          <label>Enter Your Questions (Max 10)</label>
+          <input type="text" name="question_1" placeholder="Question 1">
+          <input type="text" name="question_2" placeholder="Question 2">
+          <input type="text" name="question_3" placeholder="Question 3">
+          <input type="text" name="question_4" placeholder="Question 4">
+          <input type="text" name="question_5" placeholder="Question 5">
+          <input type="text" name="question_6" placeholder="Question 6">
+          <input type="text" name="question_7" placeholder="Question 7">
+          <input type="text" name="question_8" placeholder="Question 8">
+          <input type="text" name="question_9" placeholder="Question 9">
+          <input type="text" name="question_10" placeholder="Question 10">
+        </div>
+
+        <button type="submit" class="btn-generate"><i class="fas fa-magic"></i> Generate Answers</button>
+      </form>
+
+      <!-- Output Section -->
+      <section class="short-output">
+        <h2><i class="fas fa-lightbulb"></i> Generated Answers</h2>
+        <div class="answer-container">
+          {% if answers %}
+            {% for item in answers %}
+            <div class="answer-item">
+              <div class="question-text">
+                <strong>Q: {{ item.question }}</strong>
+              </div>
+              <div class="answer-content">
+                {{ item.answer|replace('**', '<strong>')|replace('**', '</strong>')|replace('\n', '<br>')|safe }}
+              </div>
+              <hr>
+            </div>
+            {% endfor %}
+          {% else %}
+            <p class="placeholder">Your answers will appear here...</p>
+          {% endif %}
+        </div>
+
+        <!-- Export Buttons (only show if answers exist) -->
+        {% if answers %}
+        <div class="export-buttons">
+          <a href="{{ url_for('export_short_questions_pdf') }}" class="btn-export pdf">
+            <i class="fas fa-file-pdf"></i> Export PDF
+          </a>
+          <button class="btn-export word" onclick="exportToWord()">
+            <i class="fas fa-file-word"></i> Export Word
+          </button>
+        </div>
+        {% endif %}
+      </section>
+    </main>
+
+  </div>
+
+  <style>
+    .flash-messages {
+      margin-bottom: 20px;
+    }
+    .flash-message {
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+    }
+    .flash-message.success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .flash-message.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .answer-item {
+      background: #f8f9fa;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #2196F3;
+    }
+    .question-text {
+      color: #2196F3;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+    .answer-content {
+      color: #333;
+      line-height: 1.6;
+    }
+    .answer-content strong {
+      color: #2196F3;
+      display: block;
+      margin: 10px 0 5px 0;
+      font-weight: 600;
+    }
+    hr {
+      border: none;
+      height: 1px;
+      background: #e0e0e0;
+      margin: 15px 0;
+    }
+  </style>
+
+  <script>
+    function exportToWord() {
+      // Simple Word export using HTML content
+      const answers = document.querySelectorAll('.answer-item');
+      if (answers.length === 0) {
+        alert('No answers to export');
+        return;
+      }
+
+      let content = '<html><head><title>Short Questions - Preptera</title></head><body>';
+      content += '<h1>Short Answer Questions - Preptera</h1><br>';
+      
+      answers.forEach((item, index) => {
+        const question = item.querySelector('.question-text strong').textContent;
+        const answer = item.querySelector('.answer-content').innerHTML;
+        
+        content += `<h3>${question}</h3>`;
+        content += `<p>${answer}</p>`;
+        content += '<hr><br>';
+      });
+      
+      content += '</body></html>';
+      
+      const blob = new Blob([content], {type: 'application/msword'});
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `short_questions_${new Date().toISOString().slice(0,10)}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    }
+
+    // Add loading state to generate button
+    document.querySelector('.short-form').addEventListener('submit', function() {
+      const button = this.querySelector('.btn-generate');
+      button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+      button.disabled = true;
+    });
+  </script>
+
+</body>
+</html>

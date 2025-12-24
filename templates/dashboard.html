@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preptera Dashboard</title>
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <!-- Left side logo -->
+      <div class="nav-logo">
+        <i class="fas fa-brain"></i>
+        <span class="logo-text">Preptera</span>
+      </div>
+      <!-- Right side profile -->
+      <div class="nav-profile">
+        <span class="profile-name">Hello, Ankit</span>
+        <i class="fas fa-user-circle"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <ul class="menu">
+        <li><a href="dashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="quiz.html"><i class="fas fa-question-circle"></i> Quizzes</a></li>
+        <li><a href="short_question.html"><i class="fas fa-align-left"></i> Short Answers</a></li>
+        <li><a href="long_question.html"><i class="fas fa-file-alt"></i> Long Answers</a></li>
+        <li><a href="notes.html"><i class="fas fa-book"></i> Notes</a></li>
+        <li><a href="progress.html"><i class="fas fa-chart-line"></i> Progress</a></li>
+        <li><a href="membership.html"><i class="fas fa-crown"></i> Membership</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h1 class="page-title">Welcome to Preptera Dashboard</h1>
+      <p class="subtitle">Select a feature from the sidebar to get started.</p>
+
+      <!-- Quick Actions -->
+      <div class="cards">
+        <div class="card">
+          <i class="fas fa-question-circle card-icon"></i>
+          <h3>Generate Quiz</h3>
+          <p>Create MCQs from your syllabus</p>
+          <a href="quiz.html" class="btn">Start</a>
+        </div>
+
+        <div class="card">
+          <i class="fas fa-align-left card-icon"></i>
+          <h3>Short Answers</h3>
+          <p>Generate exam-style short answers</p>
+          <a href="short_question.html" class="btn">Start</a>
+        </div>
+
+        <div class="card">
+          <i class="fas fa-file-alt card-icon"></i>
+          <h3>Long Answers</h3>
+          <p>Detailed long-form explanations</p>
+          <a href="long_question.html" class="btn">Start</a>
+        </div>
+
+        <div class="card">
+          <i class="fas fa-chart-line card-icon"></i>
+          <h3>Track Progress</h3>
+          <p>See your performance stats</p>
+          <a href="progress.html" class="btn">View</a>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>
