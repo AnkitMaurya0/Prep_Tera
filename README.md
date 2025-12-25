@@ -526,16 +526,19 @@ preptera/
 │   │   ├── questions.css          # Question page styles
 │   │   └── responsive.css         # Mobile responsive styles
 │   │
-│   ├── js/
-│   │   ├── main.js                # Main JavaScript
-│   │   ├── quiz.js                # Quiz functionality
-│   │   ├── questions.js           # Question handlers
-│   │   └── export.js              # Export functionality
-│   │
-│   └── images/
+│    images/
 │       ├── logo.png
 │       ├── hero-banner.jpg
 │       └── icons/
+│   
+│   
+│   
+│   
+│   
+│   
+│       
+│       
+│       
 │
 └── templates/                      # HTML templates (Jinja2)
     ├── base.html                   # Base template
